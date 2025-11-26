@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>反向投资计算器 - 购买力分析</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 反向投资计算器</h1>
+            <p class="subtitle">探索通货膨胀、货币贬值与资产长期表现</p>
+            <p class="description">
+                计算你现在拥有的钱，在过去能买多少东西？<br>
+                比较现金、SP500、黄金、白银的购买力变化
+            </p>
+        </header>
+
+        <div class="calculator-section">
+            <div class="input-group">
+                <label for="amount">当前金额（美元）</label>
+                <input type="number" id="amount" value="1000000" min="1" step="1000">
+            </div>
+            
+            <div class="input-group">
+                <label for="startYear">起始年份</label>
+                <select id="startYear"></select>
+            </div>
+            
+            <div class="input-group">
+                <label for="endYear">结束年份（当前）</label>
+                <input type="number" id="endYear" value="2024" min="1990" max="2024" readonly>
+            </div>
+            
+            <button id="calculateBtn" class="calculate-btn">计算购买力</button>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>📊 购买力对比结果</h2>
+            
+            <div class="results-grid">
+                <div class="result-card cash">
+                    <div class="card-header">
+                        <span class="icon">💵</span>
+                        <h3>现金（美元）</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="value" id="cashValue">-</div>
+                        <div class="change" id="cashChange">-</div>
+                        <div class="description">仅持有现金的购买力</div>
+                    </div>
+                </div>
+
+                <div class="result-card sp500">
+                    <div class="card-header">
+                        <span class="icon">📈</span>
+                        <h3>SP500 指数</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="value" id="sp500Value">-</div>
+                        <div class="change" id="sp500Change">-</div>
+                        <div class="description">投资SP500的购买力</div>
+                    </div>
+                </div>
+
+                <div class="result-card gold">
+                    <div class="card-header">
+                        <span class="icon">🥇</span>
+                        <h3>黄金</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="value" id="goldValue">-</div>
+                        <div class="change" id="goldChange">-</div>
+                        <div class="description">投资黄金的购买力</div>
+                    </div>
+                </div>
+
+                <div class="result-card silver">
+                    <div class="card-header">
+                        <span class="icon">🥈</span>
+                        <h3>白银</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="value" id="silverValue">-</div>
+                        <div class="change" id="silverChange">-</div>
+                        <div class="description">投资白银的购买力</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="comparisonChart"></canvas>
+            </div>
+
+            <div class="insights-section">
+                <h3>💡 关键洞察</h3>
+                <div id="insights"></div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>📚 关于此工具</h3>
+            <p>
+                这个反向投资计算器帮助你理解：
+            </p>
+            <ul>
+                <li><strong>通货膨胀的影响</strong>：现金的购买力如何随时间下降</li>
+                <li><strong>资产保值</strong>：不同资产类别如何对抗通货膨胀</li>
+                <li><strong>长期投资价值</strong>：股票、黄金、白银的历史表现</li>
+            </ul>
+            <p class="note">
+                <strong>注意：</strong>历史表现不代表未来收益。此工具仅用于教育目的。
+            </p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="calculator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
